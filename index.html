@@ -1,0 +1,322 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>H3 补课路线</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday (learning), calm and dense
+   IDEA a video editor's timeline: each stage is a clip on a track, a playhead marks where you are
+   PICTURE the timeline band at top, 5 coloured clips sized by number of lessons, week ruler, playhead = progress
+   COLOUR white ground, ink #15171c, deep blue header field #1636d9, vermilion accent for 今晚, stage colours flat
+   TYPE Noto Sans SC 800 display + Noto Sans SC 400 text
+   LAYOUT laptop: title row with progress figure on right, timeline full width, then lesson cards in one reading column with a sticky stage index on the left; phone: stacked, index becomes a horizontal chip row */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1014);--ink:light-dark(#15171c,#e9ebf0);--mute:light-dark(#5b6170,#a3a9b8);--line:light-dark(#e3e5ea,#262a33);--panel:light-dark(#f5f6f8,#161920);--hero:light-dark(#1636d9,#0f2499);--on:#ffffff;--s0:#e8432e;--s1:#f08a00;--s2:#1f8f5f;--s3:#2b6fd6;--s4:#7a4fd0}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans SC","PingFang SC",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{background:var(--hero);color:var(--on);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 2.5rem)}
+.top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.08;letter-spacing:-.02em;margin:0 0 10px;font-weight:800}
+.lead{max-width:62ch;margin:0;opacity:.92}
+.prog{text-align:right}
+.prog b{display:block;font-size:clamp(40px,6vw,64px);line-height:1;font-weight:800;font-variant-numeric:tabular-nums}
+.prog span{opacity:.85;font-size:14px}
+.tl{margin-top:28px;background:rgba(255,255,255,.08);border-radius:10px;padding:14px 14px 10px}
+.ruler{display:flex;font-size:13px;opacity:.85;margin-bottom:6px}
+.ruler div{border-left:1px solid rgba(255,255,255,.35);padding-left:6px;white-space:nowrap;overflow:hidden}
+.track{position:relative;display:flex;gap:4px;height:64px}
+.clip{border-radius:6px;padding:8px 10px;color:#fff;font-weight:600;font-size:14px;line-height:1.25;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;text-decoration:none;overflow:hidden;background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.14) 0 2px,transparent 2px 14px)}
+.clip small{font-weight:400;opacity:.9}
+.clip:hover{outline:2px solid #fff}
+.head{position:absolute;top:-8px;bottom:-6px;width:2px;background:#fff;transition:left .4s}
+.head::before{content:"";position:absolute;top:-2px;left:-6px;border:7px solid transparent;border-top:9px solid #fff}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;margin-top:10px;opacity:.9}
+.main{display:grid;grid-template-columns:220px minmax(0,1fr);gap:40px;align-items:start}
+nav{position:sticky;top:16px;font-size:14px}
+nav a{display:flex;gap:8px;align-items:baseline;color:var(--ink);text-decoration:none;padding:5px 0;border-bottom:1px solid var(--line)}
+nav a i{width:10px;height:10px;border-radius:2px;flex:none;transform:translateY(1px)}
+nav a.done{color:var(--mute);text-decoration:line-through}
+.how{background:var(--panel);border-radius:10px;padding:16px 18px;margin-bottom:28px}
+.how h2{font-size:20px;margin:0 0 6px}
+.how ol{margin:0;padding-left:1.3em}
+.stage{margin:40px 0 14px;display:flex;gap:14px;align-items:baseline;flex-wrap:wrap;border-top:4px solid;padding-top:12px}
+.stage h2{font-size:clamp(22px,3vw,30px);margin:0;letter-spacing:-.01em;line-height:1.2}
+.stage p{margin:0;color:var(--mute);font-size:15px;flex-basis:100%}
+.card{border:1px solid var(--line);border-left:5px solid;border-radius:10px;padding:18px 20px;margin:14px 0;background:var(--bg)}
+.card.isdone{opacity:.6}
+.ch{display:flex;gap:12px;align-items:flex-start;justify-content:space-between}
+.ch h3{font-size:19px;margin:0;line-height:1.35}
+.ch h3 em{font-style:normal;color:var(--mute);font-weight:400;font-size:15px;margin-right:6px}
+.tag{font-size:13px;white-space:nowrap;padding:1px 8px;border-radius:99px;border:1px solid var(--line);color:var(--mute)}
+.one{font-weight:600;margin:8px 0 6px}
+.card h4{font-size:14px;margin:14px 0 4px;color:var(--mute);font-weight:600}
+.card p{margin:4px 0}
+.card ul{margin:4px 0;padding-left:1.2em}
+.ex{background:var(--panel);border-radius:8px;padding:10px 14px;margin-top:4px}
+.ex pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13.5px/1.6 ui-monospace,Menlo,monospace;margin:6px 0 0}
+.mine{border-left:3px solid var(--s3);padding-left:10px;margin-top:10px;font-size:15px}
+.q{font-size:15px}
+.q summary{cursor:pointer;color:var(--mute)}
+.chk{display:flex;gap:8px;align-items:center;margin-top:14px;font-size:15px;cursor:pointer;width:max-content}
+.chk input{width:20px;height:20px;accent-color:var(--s2)}
+.note{font-size:14px;color:var(--mute);border-top:1px solid var(--line);margin-top:40px;padding-top:14px}
+@media(max-width:860px){.main{grid-template-columns:minmax(0,1fr)}nav{position:static;display:flex;gap:6px;overflow-x:auto;padding-bottom:6px}nav a{border:1px solid var(--line);border-radius:99px;padding:4px 10px;white-space:nowrap}nav a span{display:none}nav a b{font-weight:400}}
+@media(max-width:600px){.top{grid-template-columns:minmax(0,1fr)}.prog{text-align:left}.clip{font-size:12px;padding:6px}.clip small{display:none}.ruler{font-size:11px}.card{padding:14px}}
+</style>
+</head><body>
+
+<section class="band hero"><div class="wrap">
+  <div class="top">
+    <div>
+      <h1>H3 补课路线：从看懂到掌控</h1>
+      <p class="lead">把 12/8 和董致远的通话拆成 24 个知识点，按“先懂原理，再能动手，再会研究，最后谈业务”排序。每个点都有大白话、例子、和你 h3-video 项目的对应，以及一道自测题。</p>
+    </div>
+    <div class="prog"><b id="pct">0%</b><span id="cnt">已懂 0 / 24</span></div>
+  </div>
+  <div class="tl">
+    <div class="ruler" id="ruler"></div>
+    <div class="track" id="track"><div class="head" id="head"></div></div>
+    <div class="legend">点色块跳到该阶段，白色竖线是你的进度。勾选“我懂了”只存在这台浏览器里。</div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap main">
+  <nav id="nav"></nav>
+  <div>
+    <div class="how">
+      <h2>怎么用这份路线</h2>
+      <ol>
+        <li>阶段 0 今晚就读完，它决定你看后面所有东西的角度。</li>
+        <li>每个点先读加粗的那句话；读懂了再看例子；最后不看答案做自测题，答得出来再勾“我懂了”。</li>
+        <li>蓝色竖线框是“对照你的项目”，能直接拿去问 gemini 或董。</li>
+        <li>标“待确认”的地方是我也不能保证的，下次见董时问清楚。</li>
+      </ol>
+    </div>
+    <div id="body"></div>
+    <p class="note">说明：董的数字（99% 替换率、150 条/天、40 秒 2 元等）都是他自述，未经验证。“H3”的确切模型全名、权重来源和商用许可证我无法确认，是待确认项。合规部分是常识性提醒，不是法律意见。</p>
+  </div>
+</div></section>
+
+<script>
+{
+const S=[
+{id:"s0",name:"阶段 0 · 世界观",when:"今晚",c:"--s0",sub:"不懂这 4 点，后面学再多也会走回“抠像换背景”的老路。"},
+{id:"s1",name:"阶段 1 · 能动手",when:"本周",c:"--s1",sub:"把 ComfyUI、算力、成本、存储搞明白，东哥的 2000 元才花得值。"},
+{id:"s2",name:"阶段 2 · 会研究",when:"W2–W5",c:"--s2",sub:"董花了 1.5 个月、1.5 万条测试。这一阶段教你怎么用更少的次数学到同样的东西。"},
+{id:"s3",name:"阶段 3 · 风控与落地",when:"年前",c:"--s3",sub:"效果出来之后，决定能不能放量的是风控、合规和实拍规范。"},
+{id:"s4",name:"阶段 4 · 业务与组织",when:"年后",c:"--s4",sub:"商业模式、指标、蒸馏、自研还是租用。这些是和东哥、凯哥谈的底稿。"}
+];
+const K=[
+["s0","AI 视频模型到底在干什么","30 分钟",
+"视频模型不是“剪辑软件”，而是从一团噪点出发，按你给的文字和参考，一步步“猜”出每一帧画面。",
+["现在主流的视频模型叫扩散模型：先给它一段纯随机噪点，它每走一步就去掉一点噪点、让画面更像你描述的样子，走完几十步得到视频。","它同时“猜”所有帧，所以帧和帧之间天然连贯。这也是“原生”的来源：每一帧都是同一次猜测里出来的。","你能控制的东西只有三类：文字（提示词）、参考（图片、视频、音频）、参数（步数、分辨率、帧数、种子等）。没有第四类。"],
+"像雕塑家从一块石头里凿出雕像。石头就是噪点，你的提示词是“雕一个在车库里拿电钻的美国男人”，参考图是“照这张照片的车库雕”。每凿一刀（一步）就更像一点。",
+"你项目里的 steps（步数）就是凿几刀：runner 里 mode_a/b 用 12 步，ref2va_124f 用 16 步。步数越多越细致，也越慢越贵。",
+"为什么模型“改不了动作”？",
+"动作是参考视频给的骨架。你让它改动作，就等于让它在没有参考的情况下自己猜身体怎么动，注意力分散，手和身体就容易变形。参考越强、要它自由发挥的越少，越稳。"],
+["s0","原生生成 vs 后期合成：为什么抠像会出事","30 分钟",
+"“原生”是指最终每一帧都由模型一次生成；抠像、贴图层、插帧、取帧这些都是“后期拼”，会留下痕迹。",
+["后期合成的痕迹：人物边缘有一圈不自然的毛边；人和背景的光照方向、色温对不上；人的影子和地面不一致；插帧出来的中间帧会糊或抖。","平台的检测可以从这些痕迹判断“这条视频是拼的”。董说他之前封号就是因为“背景是 AI 做的 + 流程里有插帧取帧”。","原生生成时，光、影、反射、景深都由模型一起算，所以人和场景是“长在一起”的。"],
+"手机 P 图：把自己抠出来贴到埃菲尔铁塔前，朋友一眼看出是假的，因为你脸上的光是室内灯光，背景是下午阳光。原生生成相当于真的站在铁塔前拍了一张。",
+"gemini 审查时说 studio 里有 bg_fission_service.py（换景裂变）、BiRefNet、RMBG、SAM（都是抠像/分割模型）。按董的思路，这些都在“禁止动作清单”上，应当冻结。",
+"列出你流程里必须删掉的 6 个动作。",
+"抠像；图层合成；插帧；取帧；把 AI 生成的背景图直接贴上去；合成音频后再拼接。"],
+["s0","“变 / 不变”：参考生成的核心思想","40 分钟",
+"给模型一段真实实拍视频，告诉它“哪些不变、哪些变”，它会在保留不变部分的前提下重新生成其余部分。",
+["不变：动作、手和产品接触的一切、产品本身（除非换 SKU）。","可变：人、脸、穿搭、背景、光线氛围、口播内容。","参考图必须是真实照片：你给一张真实美国车库的照片，模型会“照着这种车库”去生，而不是把这张图贴上去。","因为是重新生成，镜头转过去以后原视频里没拍到的地方，它也能“补”出来。"],
+"实拍：你在办公室桌上演示电钻。告诉模型：动作、手、电钻、木板保持不变；人换成 40 岁美国男人，穿格子衬衫；场景参考这张美式车库照片。结果：同样的动作，发生在美国车库里。",
+"你仓库里的两种模式：fl2va（首尾帧生视频，给首帧和尾帧，中间它补）和 ref2va（参考视频生视频）。董说的打法更接近 ref2va：拿实拍视频当参考。",
+"“换背景”和“参考生背景”的区别是什么？",
+"换背景是把人留着、把背景替换掉（要抠像）；参考生背景是整个画面重新生成，背景只是参照了一张真实照片的风格和布局，人和场景一次生成。"],
+["s0","提示词占 90%：保留 / 替换的写法","1 小时",
+"好的 H3 提示词像一张施工单：先说保留什么，再说换成什么，再说场景和镜头，最后说禁止什么。",
+["结构建议：① 保留项（动作、手、产品、镜头运动）② 替换项（人、穿搭、场景，每项写具体）③ 场景参考（对应哪张参考图）④ 声音（要不要口播、说什么、参考哪段音色）⑤ 负面约束（不要变形、不要文字水印、不要多余的手）。","描述要具体到可以被检验：不写“好看的厨房”，写“美国郊区开放式厨房，白色橱柜，木质台面，左侧窗户自然光”。","董的提示词是他的门槛，不会给。你要自己迭代出来，所以每一版都要编号、留日志。"],
+`一个示例结构（不是董的原版，是起点）：<pre>KEEP: the exact hand motion, the drill, the wood board, camera movement.
+REPLACE: person -> American man, about 40, plaid flannel shirt;
+         scene -> suburban garage, see reference image 2, warm afternoon light.
+AUDIO: he says while working: "This one cuts through oak like butter."
+AVOID: deformed hands, extra fingers, text, logo changes.</pre>`,
+"你仓库的 colab_h3_batch_entry.py:739-776 是提示词模板。审查发现它写死了 Shot 1、写死了 no speech（不要说话），所以现在的流程天然出不了口播。这是第一个要改的地方。",
+"为什么“好看的厨房”是坏提示词？",
+"不可检验、太模糊，模型每次理解都不同，结果不稳定，你也没法判断这一版提示词比上一版好还是坏。"],
+["s1","ComfyUI：节点和工作流","1.5 小时",
+"ComfyUI 是把生成过程拆成一个个方块（节点）连成流程图的工具；一张流程图（工作流）就是一份可以反复用的“配方”。",
+["常见节点：加载模型、加载参考图/视频、写提示词、采样器（真正生成的那一步）、解码、保存视频。","工作流可以存成 JSON 文件，换一台机器导入就能跑同样的东西，这是“可复现”的基础。","第三方节点（插件）要谨慎：它们会改变结果，版本不锁就会出现“同样的配方今天和昨天结果不一样”。"],
+"像做菜的流程卡：备料（加载模型和参考）→ 调味（提示词）→ 火候（采样参数）→ 装盘（保存）。流程卡存下来，谁照着做都一样。",
+"审查发现 runner 用的 ComfyUI 是 v0.47.1，而 base/stack.json 锁的是 v0.46.0；T8 插件不锁版本。这意味着结果可能不可复现，要先统一。",
+"为什么要锁定 ComfyUI 和插件的版本？",
+"版本一变，同样的工作流和参数可能出不同结果，你就分不清效果变化是因为改了提示词，还是因为软件变了。"],
+["s1","关键参数：步数、CFG、种子、分辨率、帧数","1 小时",
+"记住 5 个旋钮就够开始：步数管细致度，CFG 管听不听话，种子管随机性，分辨率管清晰度和成本，帧数管时长。",
+["步数（steps）：多 = 细但慢。先固定一个值，不要随便动。","CFG（提示词引导强度）：高 = 更听提示词，但太高画面会“过饱和”、发僵；低 = 更自由。","种子（seed）：同一个种子 + 同样设置 ≈ 同样结果。做对比测试时必须固定种子。","分辨率：像素越多，显存和时间越多，大致按像素数涨。","帧数 = 秒数 × 帧率。比如 24fps 下 5 秒约 120 帧。帧数越多越容易爆显存或卡死。"],
+"测试“格子衬衫”和“纯色 T 恤”哪个更自然：两次用同一个种子、同样步数，只改提示词这一个词。如果种子也变了，你就不知道差别是衣服描述带来的还是运气。",
+"你的 runner 种子默认是 2026120800+序号，且传 0 会被忽略（审查发现的小 bug）。124 帧在 L4 卡上已经失败 3 次，说明这张卡跑长帧数到极限了。",
+"你想比较两版提示词，应该固定哪些东西？",
+"固定种子、步数、CFG、分辨率、帧数、参考素材，只改提示词，并且每版至少跑 2 到 3 个不同种子看是否稳定。"],
+["s1","先 480P 调效果，再 1080P 出片","20 分钟",
+"调试阶段用低分辨率，便宜又快；动作和一致性调稳了，再上高分辨率出成片。",
+["480P 的像素大约是 1080P 的五分之一左右，生成时间和费用会大幅下降，同样的预算能多测好几倍次数。","待确认：同一提示词和种子从 480P 换到 1080P，画面不一定完全一样，构图和细节可能变。要问董他是怎么处理的。"],
+"先用铅笔打草稿，构图对了再上色。用 1080P 调试等于每改一次都重新画一幅油画。",
+"你现在实测约 0.5 CU 跑一条 90 帧（L4）。如果调试改用 480P，同样 20 CU 预算能测的条数会多很多。",
+"什么时候才应该上 1080P？",
+"动作、手部、产品、一致性在 480P 下多个种子都稳定了，提示词和参数锁定以后。"],
+["s1","算力：GPU、显存、租卡、Colab CU","1 小时",
+"生成视频要靠 GPU；显存决定能跑多大的画面和多长的视频；租卡按小时计费，Colab 按 CU（计算单位）计费。",
+["显存（VRAM）是最硬的限制：不够就直接报错或卡死。大致：L4 24GB，RTX 5090 32GB，A100 40/80GB，H100 80GB。","租卡平台（优云智算、仙宫云等）：5090 约 3 元/小时（董的报价）。","Colab：先买 CU，不同卡每小时扣的 CU 不同，贵卡扣得多。","冷启动：每次开新机器要装环境、下模型，可能比生成本身还慢。董说的“墨迹”就是这个。"],
+"GPU 像厨房的灶台，显存像锅的大小。锅太小（显存不够）就做不了大份（高分辨率、长视频）；租灶台按小时收钱，开火前要先把食材从仓库搬过来（冷启动）。",
+"审查发现 runner 在 L4 没卡时会自动换到 A100、H100、pro6000，而且自己加了“允许贵卡”开关。这违反“换贵卡先问”。已请 gemini 修。",
+"为什么 124 帧在 L4 上会卡死，在 A100 上可能不会？",
+"帧数多，同时要处理的数据量大，L4 只有 24GB 显存，接近上限后会极慢或卡死；A100 显存更大，余量更足，但更贵。"],
+["s1","算账：卡·分钟法","40 分钟",
+"成本 = 每段生成分钟数 × 段数 × 每分钟卡价；记住这一个公式，所有报价都能自己验证。",
+["5090 约 3 元/小时 = 0.05 元/分钟。","董的例子：40 秒 = 8 段 × 5 秒；每段复杂约 5.5 分钟 → 44 卡·分钟 → 约 2.2 元，和他说的“约 2 元”吻合。","“一条一毛”是理想状态（每条 2 分钟）的理论下限，不是现在的真实成本。","还要算进去：失败重跑、冷启动、调试次数。真实成本通常是理论值的好几倍。"],
+"30 秒简单视频：6 段 × 4 分钟 = 24 卡·分钟 × 0.05 元 = 1.2 元。如果成功率只有 50%，真实成本约 2.4 元。",
+"你的账本：20 CU 预算，花了约 10.4 CU，成功 8 条，约 1.3 CU 一条（含失败和开机）；纯成功的 L4 90 帧约 0.5 CU。差距就是失败和冷启动的成本。审查还发现失败任务也被分摊了 CU，账要先算准。",
+"董说一个员工一天做 150 条 40 秒视频，如果全是全量生成，大约要多少卡·小时？",
+"150 × 44 分钟 ≈ 6600 分钟 ≈ 110 卡·小时/天，约 330 元/天。所以很可能大部分是“压缩重组”而不是全量重新生成，要问清楚。"],
+["s1","存储与部署：不再“用完就销毁重下”","40 分钟",
+"把环境（镜像）和模型权重存在机器旁边，开机直接挂载，几分钟就能开工。",
+["镜像：把装好的系统、ComfyUI、插件打包成一个快照。租卡平台一般都有“私有镜像/自定义镜像”。","模型权重：几十 GB，放到平台的数据盘或共享存储，开机挂载，不要每次重新下载。","待确认：董说的“谷歌 One”是个人网盘，不是 Google Cloud 的内网。真正走内网的是同区域的 Artifact Registry（镜像）和 Cloud Storage（文件）。要问他到底用的哪套。","成片直接写到云存储，按周清理，本地只拉最终成片。"],
+"像开连锁店：每开一家都重新装修（冷启动）很慢；做一个标准装修模板（镜像），仓库就建在店旁边（同区域存储），开门当天就能营业。",
+"你的 runner 每次把 rclone.conf（Google Drive 授权）整个打包上传到 Colab，这是安全隐患；模型优先走 Drive 拉取但没有 SHA256 校验。",
+"为什么镜像和存储要在“同一个区域”？",
+"同区域传输快，而且通常不收或少收流量费；跨区域或走公网就慢，还可能额外收费。"],
+["s2","能力边界测试：一次只改一个变量","1 小时",
+"研究 H3 能干什么，靠的是有控制的对照实验，而不是“多试试看”。",
+["每次实验只改一个东西（比如只增加替换元素的数量），其余全部固定。","每个设置至少跑 2 到 3 个种子，避免被一次运气误导。","要回答的边界问题：最长能多长；同时换几样东西会崩；动作幅度多大会变形；手和产品接触能不能保持；口型同步怎么样。","产出物：《H3 能力边界表》，每一行是一个问题、测试条件、结论、样例编号。"],
+"测“同时换几样东西会崩”：第 1 组只换背景；第 2 组换背景+衣服；第 3 组再加换人脸；第 4 组再加换口播。每组 3 个种子，看从第几组开始手部变形率明显上升。",
+"指导第 4 步要求 4 条固定基线任务，仓库里没有；runs/ 只有手写摘要。这正是要补的。",
+"董测了 1.5 万条，你怎样用几百条得到有用结论？",
+"控制变量、固定种子、480P 测试、每次只问一个问题并记录结论，避免重复测已经知道答案的东西。"],
+["s2","测试日志和打分标准","40 分钟",
+"没有记录的测试等于没测；没有打分标准就没法说“这一版比上一版好”。",
+["每次生成都记：日期、素材 ID、参考图 ID、分辨率、时长、关键参数、提示词版本、种子、耗时、CU/元、结果评分、问题、下一步。","打分维度（每项 1 到 5 分）：原生感、一致性、穿模/变形、口型同步、产品是否保真。","最好盲评：把成片混进几条真实实拍，让同事猜哪些是 AI。"],
+`一行日志：<pre>12-10 | 素材 drill_03 | 参考 garage_07 | 480P 5s | seed 42 | prompt v0.4 | 6m10s | 0.3元
+原生感4 一致性3 变形2(左手多一指) 口型- 产品5 | 下一步: AVOID 里加 extra fingers</pre>`,
+"审查结论：仓库“验证测试”这一环是 0。建议新建 bench/，固定 10 个商品当基准集，每次改动都跑一遍打分。",
+"为什么要盲评？",
+"自己做的东西容易看顺眼；盲评能直接回答最终问题：观众是否觉得是实拍。"],
+["s2","一致性：5 秒一段怎么接成 40 秒","1 小时",
+"每段 5 秒单独生成，要让段与段之间人、光、场景不跳，靠的是：同一参考、上一段尾帧接下一段首帧、固定描述。",
+["参考实拍视频本身就带来一致性：实拍里长什么样，它就长什么样（董：“穿模就是你没理解什么要变什么不变”）。","首尾帧衔接：把第 1 段最后一帧当作第 2 段的首帧（你仓库的 fl2va 模式就能做这件事）。","人物、穿搭、场景描述每段一字不改地复用。","待确认：董的段间衔接具体怎么做，要问。"],
+"像接力赛交接棒：第二棒必须从第一棒停下的位置、同样的姿势起跑，不然观众会看到“跳帧”。",
+"你仓库已经有 fl2va（首尾帧）和 ref2va（参考视频）两种模式，衔接的基础设施是有的，缺的是一套固定的衔接规则和测试。",
+"为什么同一个人在两段里长得不一样？",
+"两段用了不同的描述、不同的参考或没有首帧约束，模型每次重新“想象”这个人，自然不同。"],
+["s2","LoRA：提示词之外的第二个抓手","40 分钟",
+"LoRA 是给大模型加的一个小“补丁”，用几十张图训练出来，让模型稳定记住一张脸或一个产品的样子。",
+["它很小（通常几十到几百 MB），加载到原模型上即可，不用重训整个模型。","适用：固定 IP 人物的脸、固定 SKU 的外观、固定品牌风格。","董提到海外有人给 H3 训练局部 LoRA，说明 H3 很可能是开源权重模型。待确认：H3 的全名、权重来源、能否商用。"],
+"像给演员化固定的妆：不管拍哪场戏，只要上了这套妆，观众都认得是同一个角色。",
+"你现在没有用 LoRA。建议等提示词规范到 v1 以后再考虑，先把 90% 的提示词吃透。",
+"什么情况下值得训练 LoRA？",
+"同一个人物或产品要出现在大量视频里，并且单靠提示词和参考图保持不住一致性的时候。"],
+["s2","多模态拆解：让 AI 先看懂原视频","1 小时",
+"拆解就是让 Gemini、千问这类能看视频的模型，把原视频转成一份结构化清单，给后面的 H3 提示词用。",
+["董的排名：Google（Gemini）第一，千问 Flash 第二，豆包第三。你千问已充值，可以先用。","拆解的输出要对齐 H3 需要的输入，至少包括：动作、运镜、光影、产品接触区、可替换元素、口播文本。","让它输出 JSON，方便程序直接读。"],
+`让拆解模型输出：<pre>{\"shots\":[{\"t\":\"0-5s\",\"action\":\"右手握电钻向下钻孔\",
+ \"camera\":\"固定机位，略俯拍\",\"light\":\"室内顶灯，偏冷\",
+ \"contact\":[\"右手\",\"电钻\",\"木板\"],
+ \"replaceable\":[\"人物\",\"上衣\",\"背景\"],
+ \"voice\":\"This drill is so powerful\"}]}</pre>`,
+"studio 里有 breakdown_service.py（拆解服务），但它是 studio 的一部分、没产出；收口时要把“拆解 → 提示词”这一步单独做成小模块。",
+"为什么要标出“产品接触区”？",
+"因为和产品接触的东西（手、工具、台面）不能动，提示词里要明确写成保留项，否则模型可能改掉它们导致穿模。"],
+["s2","音频：参考音色直出 vs 后期配音","40 分钟",
+"H3 能参考一段音色，生成“边做边说”的口播，声音和嘴型一起出来；后期合成再拼的做法应该放弃。",
+["每段 5 秒约 3 句话，口播要提前写好并和画面动作对应。","参考音色要干净（无背景噪音、无音乐），待确认：时长、语种要求，以及怎么去掉英语的 AI 感。","备选：不出人声，用 Fish Audio / ElevenLabs 配音，或纯音乐（适合换背景类不露嘴的视频）。"],
+"像对口型的现场直播 vs 先录视频再配音：前者嘴型和声音天然对得上，后者要很费劲才能对齐。",
+"你的 runner 把声音写死成 no speech，所以现在一句话都不会说。要做口播带货，第一步先把这个开关放开。",
+"什么时候可以不要人声？",
+"画面不露嘴（只拍手部操作、产品特写），或者适合纯音乐氛围的类目。"],
+["s3","平台风控和查重","40 分钟",
+"董的经验：背景查重最严，口播基本不查；封号多来自“非原生的合成痕迹”和“不真实的 AI 背景”。",
+["背景重复是查重主力：同一个场景用太多次就会撞。所以参考图库要大，要轮换。","口播只有大批量完全重复才查；基于爆款改写、换措辞基本没问题。","1:1 复刻达人会被抓；只取高光片段、压缩重组、镜像、换人换 SKU 才是二创。","以上是董的经验总结，不是平台公开规则，要靠你们自己的小批量测试验证。"],
+"一个参考车库照片用了 300 次，平台看到 300 条视频背景几乎一样，这批号就危险；准备 50 张不同车库轮换，风险就小很多。",
+"这一点决定了“真实场景参考图库”是你本周最该开始建的资产，按 品类 × 场景 × 市场 打标签。",
+"为什么口播可以改写，背景却要差异化？",
+"按董的经验，平台查重主要比对画面，口播只在大量完全一致时才查；所以差异化的主战场是画面和场景。"],
+["s3","合规底线：比“不被检测到”更重要","40 分钟",
+"不被检测到不等于合法合规；正式放量前要定好团队红线，最好找懂跨境的人确认。",
+["平台规则：TikTok 要求对逼真的 AI 生成内容做标注，不标注一旦被认定，影响的是整批号。","广告法规：美国 FTC 2024 年出台规则，禁止虚假评价和虚假推荐，包括 AI 生成的；“虚拟人以真人身份推荐商品”属于高风险。英国也有类似监管。","素材权利：复刻达人动作、镜像、换脸，涉及原作者著作权和肖像权。","账号来源：拿第三方的号测试要对方知情，签风险共担。"],
+"同样是带货视频：真人达人真声出镜（代运营）在合规上最干净；虚拟人假装真人推荐风险最高。所以董说的“本土达人代运营”值得优先考虑。",
+"这部分不涉及代码，是你要和东哥、凯哥一起定的团队红线。",
+"列出 4 类需要找人确认的合规风险。",
+"AIGC 标注；虚假推荐/评价；素材著作权和肖像权；账号来源和本土化手段。"],
+["s3","实拍规范和“白模”","40 分钟",
+"AI 改不了动作，所以动作必须在实拍时就拍对；拍之前就想好这条素材将来要换成什么。",
+["白模：在简单房间里只负责提供动作的真人。其余人、衣服、场景都由 AI 换。","拍摄规范：动作轨迹清晰、手和产品接触区不被遮挡、机位稳定、运镜简单、光线均匀。","找表现力强的人，而不是只会桌拍的人：动作本身就是唯一的真人资产。"],
+"拍电钻：先定好它将来要出现在“美式车库”和“木工房”。那就站着拍、手臂动作大方、木板放在画面中间，别坐在办公桌前拍一个小幅度的动作。",
+"这是 SOP 文档，不是代码；做好以后可以给拍摄的同事直接用。",
+"为什么“拍前先想好换成什么”？",
+"模型只换动作以外的东西，如果拍的动作和目标场景不搭（比如坐着拍却想放进车库站着干活），后期怎么换都不自然。"],
+["s3","选品和二创：你的强项","30 分钟",
+"只做美国已经验证过的爆品；二创是压缩重组高光片段，不是混剪，也不是 1:1 抄。",
+["冷启动新品无前置费不接：新品当炮灰，浪费号和算力。","二创流程：找爆款达人视频 → 拉下来 → 分析口播和产品 → 只取高光动作 → 换人换 SKU → 压缩成多个 30 秒。","董认为你找品找视频比他员工强。把这部分经验写成 SOP，是后面“蒸馏”的种子。"],
+"一条 1 分钟的达人测评，有 4 个高光动作；用不同顺序、不同口播、不同人物组合，可以出 10 条以上不同的 30 秒视频。",
+"这部分和 h3-video 的关系：二创的“高光片段”就是 H3 的参考视频输入。",
+"二创和抄袭的界线在哪里？",
+"1:1 复刻整条视频是抄；只取动作高光、重写口播、换人换品、重组结构，才算二创（法律上仍要注意素材权利）。"],
+["s4","商业模式地图和分成数学","40 分钟",
+"同一套 H3 能力能接很多种生意；关键是想清楚谁出号、谁担风控、分成怎么算。",
+["报白号：经平台报白（白名单/类目准入）的跨境账号。TAP：TikTok Shop 联盟合作伙伴。MCN：达人经纪机构。","本土达人代运营：达人出真人真声，你出内容，六四或七三分成；风控在达人账号上。","分成数学：你拿 70%，扣掉约 20% 算力和人工，净 50%；你拿 60%，净 40%。董说的“剩下五成白捡”对应你拿七成。","IP 起号：先发约 20 条科普/测评立人设，再带货；立住后商单可以很高（董：2000 美元/条）。"],
+"一个达人每月带货佣金 1 万美元：你拿七成 7000，扣 2000 成本，净 5000；达人拿 3000 还不用自己做内容，双方都愿意。",
+"这些模式都依赖同一个底座：稳定、便宜、原生的 H3 出片能力。所以先把技术底座做扎实。",
+"代运营模式为什么风控压力小？",
+"账号是达人本人的真实账号，真人真声，你只提供内容；平台风控针对的是达人账号，不直接和你发生关系。"],
+["s4","把“70% 效果”变成可测指标","30 分钟",
+"“年前跑通”“70% 效果”必须写成数字，否则永远没法判断是否达成。",
+["建议指标：盲测 10 人中至少 7 人认为是实拍；测试号 N 条 0 违规 0 限流；单条成本不超过 X 元；单段生成不超过 Y 分钟；成功率不低于 80%。","年前合理目标：最小闭环跑通 + 小批量测试有结论；规模化放量放到年后（和董的三个月节奏一致）。"],
+"不是“效果差不多了”，而是“本周 10 条成片盲测平均 7.2 人觉得是实拍，单条 1.8 元，成功率 85%，达标”。",
+"这些指标就是 bench/ 基准集每次跑完要输出的那张表。",
+"为什么要在和东哥谈之前定好指标？",
+"有了指标，进度可以被检验，预期就能管理；没有指标，“年前搞定”只是一句口号。"],
+["s4","蒸馏：用记录把人的经验变成流程","30 分钟",
+"蒸馏 = 把人的每个动作和判断都记录下来，整理成 SOP 或智能体，再逐步替代人工。",
+["路径：全量留日志 → 整体蒸馏 → 反复验证 → 10 人 → 5 人 → 2 人 → 1 人。到 5 人时评估是扩规模还是继续优化。","一个智能体对话 = 一个岗位，共用一个算力池（董的 Orca 用法，你现在也在这么用）。","未来要的人：有审美、有内容能力、有市场感知。"],
+"图文团队：每个人选图、改文案、定发布时间的操作都在系统里留记录；三个月后把这些记录整理成规则，交给智能体先做一半，人来审。",
+"你现在的 Orca 用法（我负责总控和审查，gemini 负责执行 h3）本身就是这套方法的实践。",
+"蒸馏的前提是什么？",
+"所有动作和判断都有记录；没有记录就没东西可蒸。"],
+["s4","自研 vs 租用董的方案","30 分钟",
+"董明确“教思路不给提示词，想直接出效果可以租给你们”；这是要尽快和东哥、凯哥一起做的决策。",
+["自研：约一个季度 + 你大量时间 + 2000 元起的算力；能力在自己手里。","租用：快，但核心能力在别人手里，长期价格和依赖未知。","组合：先租或借董的方案跑业务现金流，同时自研 H3 能力作为长期底座。"],
+"像开饭店：先请名厨来做招牌菜让店先赚钱，同时让自己的厨师跟着学；一年后就算名厨走了，招牌菜也还在。",
+"无论选哪条，你都需要阶段 0 到 2 的知识，才能判断租来的东西值不值。",
+"做这个决策前，你最需要问董哪两个问题？",
+"租用的形式和价格；以及 H3 的模型全名和商用许可（决定自研能不能合法规模化）。"]
+];
+const C=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+let done={};
+try{done=JSON.parse(localStorage.getItem("h3done")||"{}")}catch(e){}
+const save=()=>{try{localStorage.setItem("h3done",JSON.stringify(done))}catch(e){}};
+const body=document.getElementById("body"),nav=document.getElementById("nav"),track=document.getElementById("track"),ruler=document.getElementById("ruler");
+let n=0;
+body.innerHTML=S.map(s=>{
+  const ks=K.filter(k=>k[0]===s.id);
+  return `<div class="stage" id="${s.id}" style="border-color:var(${s.c})"><h2>${s.name}</h2><span class="tag">${s.when}</span><p>${s.sub}</p></div>`+ks.map(k=>{n++;const i=n;
+  return `<article class="card" id="k${i}" style="border-left-color:var(${s.c})">
+<div class="ch"><h3><em>${i}</em>${k[1]}</h3><span class="tag">${k[2]}</span></div>
+<p class="one">${k[3]}</p>
+<h4>讲透</h4><ul>${k[4].map(x=>`<li>${x}</li>`).join("")}</ul>
+<h4>简单例子</h4><div class="ex">${k[5]}</div>
+<div class="mine"><b>对照你的项目：</b>${k[6]}</div>
+<h4>自测</h4><details class="q"><summary>${k[7]}（想好再点开）</summary><p>${k[8]}</p></details>
+<label class="chk"><input type="checkbox" id="c${i}" data-i="${i}" ${done[i]?"checked":""}>我懂了</label></article>`}).join("")}).join("");
+nav.innerHTML=K.map((k,j)=>{const s=S.find(x=>x.id===k[0]);return `<a href="#k${j+1}" id="n${j+1}"><i style="background:var(${s.c})"></i><b>${j+1}</b><span>${k[1]}</span></a>`}).join("");
+ruler.innerHTML=S.map(s=>`<div style="flex:${K.filter(k=>k[0]===s.id).length}">${s.when}</div>`).join("");
+track.insertAdjacentHTML("afterbegin",S.map(s=>{const c=K.filter(k=>k[0]===s.id).length;return `<a class="clip" href="#${s.id}" style="flex:${c};background-color:var(${s.c})"><span>${s.name.split(" · ")[1]}</span><small>${c} 个点</small></a>`}).join(""));
+const head=document.getElementById("head");
+function upd(){
+  const t=K.length,d=Object.keys(done).filter(k=>done[k]).length;
+  document.getElementById("pct").textContent=Math.round(d/t*100)+"%";
+  document.getElementById("cnt").textContent=`已懂 ${d} / ${t}`;
+  head.style.left=`calc(${d/t*100}% - 1px)`;
+  for(let i=1;i<=t;i++){document.getElementById("k"+i).classList.toggle("isdone",!!done[i]);document.getElementById("n"+i).classList.toggle("done",!!done[i])}
+}
+body.addEventListener("change",e=>{const i=e.target.dataset.i;if(!i)return;done[i]=e.target.checked;save();upd()});
+upd();
+}
+</script>
+</body></html>
